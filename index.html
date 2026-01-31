@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Главная страница | Навигация по сайту</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f1f1f1;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Шапка */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00dbde, #fc00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #b0b0d0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Основной контент */
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        /* Навигация */
+        nav {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .nav-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #4cc9f0;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(76, 201, 240, 0.3);
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links li:hover {
+            transform: translateX(10px);
+        }
+        
+        .nav-links a {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            text-decoration: none;
+            color: #f1f1f1;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(76, 201, 240, 0.15);
+            border-left: 4px solid #4cc9f0;
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(76, 201, 240, 0.2);
+        }
+        
+        .nav-links .icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(76, 201, 240, 0.2);
+            border-radius: 6px;
+            font-weight: bold;
+            color: #4cc9f0;
+        }
+        
+        /* Информационная панель */
+        .info-panel {
+            flex: 2;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .info-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #f72585;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(247, 37, 133, 0.3);
+        }
+        
+        .info-content {
+            font-size: 1.1rem;
+        }
+        
+        .info-content p {
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            color: #4cc9f0;
+            font-weight: 600;
+        }
+        
+        /* Галерея файлов */
+        .files-gallery {
+            margin-top: 40px;
+        }
+        
+        .gallery-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #7209b7;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(114, 9, 183, 0.3);
+        }
+        
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .file-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .file-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .file-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #7209b7;
+        }
+        
+        .file-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            word-break: break-word;
+        }
+        
+        .file-type {
+            font-size: 0.9rem;
+            color: #b0b0d0;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 10px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        
+        /* Подвал */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #b0b0d0;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .files-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .files-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Навигация по сайту</h1>
+            <p class="subtitle">Добро пожаловать на главную страницу! Здесь вы можете перейти на другие страницы сайта, используя меню навигации. Всего доступно 9 HTML-страниц и 2 изображения.</p>
+        </header>
+        
+        <div class="content">
+            <nav>
+                <h2 class="nav-title">Навигационное меню</h2>
+                <ul class="nav-links">
+                    <li>
+                        <a href="index.html">
+                            <span class="icon">🏠</span>
+                            <span>Главная страница</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="ii.html">
+                            <span class="icon">📄</span>
+                            <span>Страница ii.html</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="me.html">
+                            <span class="icon">👤</span>
+                            <span>Страница me.html</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="meme.html">
+                            <span class="icon">😄</span>
+                            <span>Страница meme.html</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="test.html">
+                            <span class="icon">🧪</span>
+                            <span>Страница test.html</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="zeka.html">
+                            <span class="icon">📝</span>
+                            <span>Страница zeka.html</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="style.css">
+                            <span class="icon">🎨</span>
+                            <span>Файл стилей CSS</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="info-panel">
+                <h2 class="info-title">Информация о сайте</h2>
+                <div class="info-content">
+                    <p>На этом сайте собраны различные страницы и файлы. Вы можете перейти к любой из них, используя меню навигации слева.</p>
+                    <p>Всего на сайте доступно <span class="highlight">6 HTML-страниц</span>, которые можно просматривать в браузере, а также дополнительные файлы, включая CSS-стили и изображения.</p>
+                    <p>Для перехода на любую страницу просто нажмите на соответствующую ссылку в меню навигации. Каждая страница будет открыта в текущей вкладке браузера.</p>
+                    <p>Если какая-то из страниц не существует или временно недоступна, вы вернетесь обратно на главную страницу.</p>
+                </div>
+                
+                <div class="files-gallery">
+                    <h3 class="gallery-title">Файлы на сайте</h3>
+                    <div class="files-grid">
+                        <div class="file-card">
+                            <div class="file-icon">📄</div>
+                            <div class="file-name">index.html</div>
+                            <div class="file-type">Главная страница</div>
+                        </div>
+                        <div class="file-card">
+                            <div class="file-icon">📄</div>
+                            <div class="file-name">ii.html</div>
+                            <div class="file-type">HTML-страница</div>
+                        </div>
+                        <div class="file-card">
+                            <div class="file-icon">📄</div>
+                            <div class="file-name">me.html</div>
+                            <div class="file-type">HTML-страница</div>
+                        </div>
+                        <div class="file-card">
+                            <div class="file-icon">📄</div>
+                            <div class="file-name">meme.html</div>
+                            <div class="file-type">HTML-страница</div>
+                        </div>
+                        <div class="file-card">
+                            <div class="file-icon">📄</div>
+                            <div class="file-name">test.html</div>
+                            <div class="file-type">HTML-страница</div>
+                        </div>
+                        <div class="file-card">
+                            <div class="file-icon">📄</div>
+                            <div class="file-name">zeka.html</div>
+                            <div class="file-type">HTML-страница</div>
+                        </div>
+                        <div class="file-card">
+                            <div class="file-icon">🎨</div>
+                            <div class="file-name">style.css</div>
+                            <div class="file-type">CSS-файл</div>
+                        </div>
+                        <div class="file-card">
+                            <div class="file-icon">🖼️</div>
+                            <div class="file-name">abstrakciya-render...</div>
+                            <div class="file-type">Изображение</div>
+                        </div>
+                        <div class="file-card">
+                            <div class="file-icon">🖼️</div>
+                            <div class="file-name">WIN_20251206...</div>
+                            <div class="file-type">Фотография</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Навигационный сайт. Все страницы связаны между собой.</p>
+            <p>Используйте меню навигации для перехода между страницами.</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Добавляем обработчики для ссылок на файлы, которые не являются HTML
+        document.addEventListener('DOMContentLoaded', function() {
+            const links = document.querySelectorAll('.nav-links a');
+            
+            links.forEach(link => {
+                const href = link.getAttribute('href');
+                
+                // Для не-HTML файлов меняем поведение ссылки
+                if (href === 'style.css') {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('Это CSS файл. Он будет загружен или открыт в редакторе кода.');
+                        window.open(href, '_blank');
+                    });
+                }
+                
+                // Для изображений также меняем поведение
+                if (href && (href.includes('.webp') || href.includes('.jpg') || href.includes('.png'))) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        alert('Это файл изображения. Он будет открыт в новой вкладке.');
+                        window.open(href, '_blank');
+                    });
+                }
+            });
+            
+            // Добавляем анимацию при загрузке страницы
+            const navItems = document.querySelectorAll('.nav-links li');
+            navItems.forEach((item, index) => {
+                item.style.animationDelay = `${index * 0.1}s`;
+                item.style.opacity = '0';
+                item.style.animation = `fadeIn 0.5s forwards ${index * 0.1}s`;
+            });
+            
+            // Добавляем CSS для анимации
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeIn {
+                    from { opacity: 0; transform: translateY(20px); }
+                    to { opacity: 1; transform: translateY(0); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+body {
+background: rgb(54, 49, 140);
+color: rgb(201, 193, 85);
+text-align: center;
+}
+
+table {
+margin: auto;
+border-collapse: collapse;
+background: rgb(96, 109, 204);
+}
+
+th, td{
+padding: 10px 16px;
+}
+
+th{
+background: red;
+
+
+}
+
+
+
+
+
+
+
+
+
+
